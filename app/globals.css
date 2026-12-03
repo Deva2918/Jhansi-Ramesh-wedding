@@ -25,7 +25,3 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Couple photos: peacock wreath turns slowly around the still photo */
-@keyframes wreath-spin { to { transform: rotate(360deg); } }
-.wreath-spin { animation: wreath-spin 60s linear infinite; will-change: transform; }
-@media (prefers-reduced-motion: reduce) { .wreath-spin { animation: none; } }

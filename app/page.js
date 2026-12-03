@@ -85,20 +85,20 @@ const CEREMONY_OPTIONS = [
   "Wedding Day"
 ];
 
-// Peacock-feather wreath photo frame: round photo with the wreath artwork (public/assets/peacock-wreath.webp) laid over it.
-function PeacockWreathFrame({ src, alt }) {
+// Floral wreath photo frame: round photo inside watercolour flowers and gold rings (public/assets/floral-wreath.webp).
+function FloralWreathFrame({ src, alt }) {
   return (
     <motion.div
       className="relative w-full max-w-[310px] aspect-square mx-auto"
-      initial={{ opacity: 0, scale: 0.9, rotate: -6 }}
-      whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+      initial={{ opacity: 0, scale: 0.92 }}
+      whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.9, ease: 'easeOut' }}
     >
-      <div className="absolute inset-[18%] rounded-full overflow-hidden bg-white">
+      <div className="absolute inset-[14%] rounded-full overflow-hidden bg-white">
         <img src={src} alt={alt} className="w-full h-full object-cover object-center" />
       </div>
-      <img src="/assets/peacock-wreath.webp" alt="" aria-hidden="true" className="wreath-spin absolute inset-0 w-full h-full pointer-events-none" />
+      <img src="/assets/floral-wreath.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />
     </motion.div>
   );
 }
@@ -381,7 +381,7 @@ export default function WeddingInvitation() {
           >
             <div
               aria-hidden="true"
-              className="absolute inset-0 w-full h-full bg-cover bg-[position:center_25%] bg-no-repeat pointer-events-none"
+              className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[52dvh] bg-cover bg-[position:center_25%] bg-no-repeat pointer-events-none"
               style={{ backgroundImage: "url('/assets/entry-scene.webp')" }}
             />
             <div className="relative z-10 w-full max-w-sm flex flex-col items-center justify-center space-y-1.5 pt-[13svh] [text-shadow:0_0_6px_#F0E4E4,0_0_14px_#F0E4E4]">
@@ -434,7 +434,7 @@ export default function WeddingInvitation() {
             webkit-playsinline="true"
             x-webkit-airplay="allow"
             poster="/assets/hero-temple-poster.jpg"
-            className="absolute inset-0 w-full h-full object-cover object-bottom z-0 pointer-events-none"
+            className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 h-full w-full max-w-[56.25lvh] object-cover object-bottom z-0 pointer-events-none"
             src="/assets/hero-temple-bg.mp4"
           />
 
@@ -485,7 +485,7 @@ export default function WeddingInvitation() {
           </div>
 
           <div className="relative z-10 pt-6 pb-4 px-4">
-            <PeacockWreathFrame src={INVITATION_DATA.couple.bride.image} alt={INVITATION_DATA.couple.bride.name} />
+            <FloralWreathFrame src={INVITATION_DATA.couple.bride.image} alt={INVITATION_DATA.couple.bride.name} />
 
             <div className="mt-3 space-y-1">
               <h3 className={`${greatVibes.className} text-3xl text-[#76181C]`}>{INVITATION_DATA.couple.bride.name}</h3>
@@ -501,7 +501,7 @@ export default function WeddingInvitation() {
           </div>
 
           <div className="relative z-10 pt-2 pb-4 px-4">
-            <PeacockWreathFrame src={INVITATION_DATA.couple.groom.image} alt={INVITATION_DATA.couple.groom.name} />
+            <FloralWreathFrame src={INVITATION_DATA.couple.groom.image} alt={INVITATION_DATA.couple.groom.name} />
 
             <div className="mt-3 space-y-1">
               <h3 className={`${greatVibes.className} text-3xl text-[#76181C]`}>{INVITATION_DATA.couple.groom.name}</h3>
