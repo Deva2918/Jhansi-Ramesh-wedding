@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
-import { MapPin, CheckCircle, Volume2, VolumeX, Loader2, AlertCircle } from 'lucide-react';
+import { MapPin, CheckCircle, Volume2, VolumeX, Loader2, AlertCircle, Minus, Plus, Check } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Marcellus, Great_Vibes, Cormorant_Garamond } from 'next/font/google';
 
@@ -250,6 +250,7 @@ export default function WeddingInvitation() {
   const [attendingStatus, setAttendingStatus] = useState('');
   const [selectedCeremonies, setSelectedCeremonies] = useState({});
   const [checkboxError, setCheckboxError] = useState(false);
+  const [guestCount, setGuestCount] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -598,146 +599,109 @@ export default function WeddingInvitation() {
             backgroundImage: "url('/assets/rsvp.jpg')",
           }}
         >
-          <div className="max-w-xs mx-auto text-center space-y-4 relative z-10 pt-2">
-            <h2 className={`${greatVibes.className} text-4xl text-[#76181C]`}>Bless Us With Your Presence</h2>
-            <p className={`${cormorant.className} text-sm text-gray-700 italic`}>Please grace us with your response so we may reserve your place at our celebration.</p>
+          <div className="relative z-10 mx-auto w-full max-w-sm px-5">
+            <div className="text-center space-y-2 mb-6">
+              <h2 className={`${greatVibes.className} text-[2.6rem] leading-tight text-[#76181C]`}>Bless Us With Your Presence</h2>
+              <p className={`${cormorant.className} text-base text-[#5A4636] italic leading-snug`}>Please let us know if you can join us, so we can reserve your place.</p>
+            </div>
 
+            <div className="rounded-2xl bg-[#FFFCF7]/85 backdrop-blur-sm border border-[#E7D3B8] shadow-[0_10px_30px_rgba(118,24,28,0.10)] p-5">
             {submitted ? (
-              <div className={`${cormorant.className} p-4 bg-green-50 text-green-800 rounded-xl text-sm border border-green-200 shadow-sm`}>
-                <CheckCircle className="w-8 h-8 mx-auto text-green-600 mb-1" />
-                Your gracious response has been received. We eagerly look forward to celebrating together!
+              <div className={`${cormorant.className} text-center py-6 space-y-2`}>
+                <CheckCircle className="w-10 h-10 mx-auto text-[#76181C]" />
+                <p className={`${greatVibes.className} text-3xl text-[#76181C]`}>Thank you!</p>
+                <p className="text-base text-[#5A4636]">Your response has been received. We look forward to celebrating with you.</p>
               </div>
             ) : (
-              <form 
+              <form
                 ref={formRef}
-                action="https://docs.google.com/forms/d/e/1FAIpQLSeSVtc6uAxQaw2MOVCeOrZlA-IxqZWl-5dffp17LSw_AIs1YA/formResponse" 
-                onSubmit={handleRsvpSubmit} 
-                className="space-y-3 text-left"
+                action="https://docs.google.com/forms/d/e/1FAIpQLSeSVtc6uAxQaw2MOVCeOrZlA-IxqZWl-5dffp17LSw_AIs1YA/formResponse"
+                onSubmit={handleRsvpSubmit}
+                className="space-y-5 text-left"
               >
                 <div>
-                  <label className={`${marcellus.className} block text-[0.68rem] tracking-[0.1em] uppercase text-[#76181C] font-semibold mb-1`}>
-                    Your Esteemed Name
-                  </label>
-                  <input 
-                    type="text" 
-                    name="entry.1405437147"
-                    required 
-                    placeholder="Enter your full name" 
-                    className={`${cormorant.className} w-full p-2.5 bg-white rounded-lg border border-amber-300 text-sm focus:outline-none focus:ring-1 focus:ring-[#76181C] shadow-inner`}
-                  />
+                  <label htmlFor="rsvp-name" className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Your name</label>
+                  <input id="rsvp-name" type="text" name="entry.1405437147" required autoComplete="name" placeholder="Full name" className={`${cormorant.className} w-full px-4 py-3 bg-white/90 rounded-xl border border-[#E7D3B8] text-base text-[#3D2E24] placeholder:text-[#3D2E24]/40 focus:outline-none focus:border-[#76181C]/60 focus:ring-2 focus:ring-[#76181C]/15 transition`} />
                 </div>
 
-                <div>
-                  <label className={`${marcellus.className} block text-[0.68rem] tracking-[0.1em] uppercase text-[#76181C] font-semibold mb-1`}>
-                    Will You Grace Us With Your Presence?
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <label className={`${cormorant.className} flex items-center justify-center gap-2 p-2.5 bg-white rounded-lg border border-amber-300 text-sm cursor-pointer shadow-sm hover:border-[#76181C] transition`}>
-                      <input 
-                        type="radio" 
-                        name="entry.837843677" 
-                        value="With joy, I/We will be there"
-                        checked={attendingStatus === 'yes'}
-                        onChange={() => setAttendingStatus('yes')}
-                        required
-                        className="accent-[#76181C]" 
-                      />
-                      With joy, I/We will be there
-                    </label>
-                    <label className={`${cormorant.className} flex items-center justify-center gap-2 p-2.5 bg-white rounded-lg border border-amber-300 text-sm cursor-pointer shadow-sm hover:border-[#76181C] transition`}>
-                      <input 
-                        type="radio" 
-                        name="entry.837843677" 
-                        value="With regret, I/We cannot"
-                        checked={attendingStatus === 'no'}
-                        onChange={() => setAttendingStatus('no')}
-                        required
-                        className="accent-[#76181C]" 
-                      />
-                      With regret, I/We cannot
-                    </label>
+                <fieldset>
+                  <legend className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Will you attend?</legend>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {[
+                      { key: 'yes', value: 'With joy, I/We will be there', title: 'Joyfully accept' },
+                      { key: 'no', value: 'With regret, I/We cannot', title: 'Regretfully decline' },
+                    ].map((opt) => {
+                      const on = attendingStatus === opt.key;
+                      return (
+                        <label key={opt.key} className={`${cormorant.className} relative flex items-center justify-center text-center min-h-[52px] px-3 rounded-xl border text-base cursor-pointer transition ${on ? 'bg-[#76181C] border-[#76181C] text-[#FFF8EC] shadow-md' : 'bg-white/90 border-[#E7D3B8] text-[#3D2E24] hover:border-[#76181C]/50'} has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#76181C]/30`}>
+                          <input type="radio" name="entry.837843677" value={opt.value} checked={on} onChange={() => setAttendingStatus(opt.key)} required className="sr-only" />
+                          {opt.title}
+                        </label>
+                      );
+                    })}
                   </div>
-                </div>
+                </fieldset>
 
-                <AnimatePresence>
+                <AnimatePresence initial={false}>
                   {attendingStatus === 'yes' && (
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="space-y-3 pt-1 border-t border-amber-300/50 overflow-hidden"
+                      className="space-y-5 overflow-hidden"
                     >
                       <div>
-                        <label className={`${marcellus.className} block text-[0.68rem] tracking-[0.1em] uppercase text-[#76181C] font-semibold mb-1`}>
-                          Total Guests Attending (Including You)
-                        </label>
-                        <input 
-                          type="text" 
-                          name="entry.1282873364"
-                          defaultValue="1"
-                          placeholder="e.g., 2"
-                          className={`${cormorant.className} w-full p-2.5 bg-white rounded-lg border border-amber-300 text-sm focus:outline-none focus:ring-1 focus:ring-[#76181C] shadow-inner`}
-                        />
+                        <label htmlFor="rsvp-guests" className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Number of guests (including you)</label>
+                        <div className="flex items-center gap-3">
+                          <button type="button" aria-label="Fewer guests" onClick={() => setGuestCount((n) => Math.max(1, n - 1))} className="w-11 h-11 rounded-full border border-[#E7D3B8] bg-white/90 text-[#76181C] flex items-center justify-center hover:border-[#76181C]/50 transition disabled:opacity-40" disabled={guestCount <= 1}>
+                            <Minus className="w-4 h-4" />
+                          </button>
+                          <input id="rsvp-guests" type="number" inputMode="numeric" min="1" max="20" name="entry.1282873364" value={guestCount} onChange={(e) => setGuestCount(Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 1)))} className={`${marcellus.className} w-16 h-11 text-center text-lg text-[#76181C] bg-white/90 rounded-xl border border-[#E7D3B8] focus:outline-none focus:ring-2 focus:ring-[#76181C]/15 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none`} />
+                          <button type="button" aria-label="More guests" onClick={() => setGuestCount((n) => Math.min(20, n + 1))} className="w-11 h-11 rounded-full border border-[#E7D3B8] bg-white/90 text-[#76181C] flex items-center justify-center hover:border-[#76181C]/50 transition">
+                            <Plus className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
 
-                      <div>
-                        <div className="flex items-center justify-between mb-1.5">
-                          <label className={`${marcellus.className} block text-[0.68rem] tracking-[0.1em] uppercase text-[#76181C] font-semibold`}>
-                            Select Ceremonies You Will Honor Us Attending:
-                          </label>
-                        </div>
-                        <div className={`space-y-1.5 bg-white/60 p-2.5 rounded-lg border ${checkboxError ? 'border-red-500 bg-red-50/40' : 'border-amber-300/70'} shadow-inner`}>
-                          {CEREMONY_OPTIONS.map((ceremony, idx) => (
-                            <label key={idx} className={`${cormorant.className} flex items-center gap-2.5 text-sm cursor-pointer text-gray-800 hover:text-[#76181C]`}>
-                              <input 
-                                type="checkbox" 
-                                name="entry.1233983433" 
-                                value={ceremony} 
-                                checked={!!selectedCeremonies[ceremony]}
-                                onChange={() => handleCheckboxChange(ceremony)}
-                                className="accent-[#76181C] w-4 h-4 rounded" 
-                              />
-                              <span>{ceremony}</span>
-                            </label>
-                          ))}
+                      <fieldset>
+                        <legend className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Which ceremonies will you attend?</legend>
+                        <div className="flex flex-wrap gap-2">
+                          {CEREMONY_OPTIONS.map((ceremony) => {
+                            const on = !!selectedCeremonies[ceremony];
+                            return (
+                              <label key={ceremony} className={`${cormorant.className} inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-base cursor-pointer transition ${on ? 'bg-[#76181C] border-[#76181C] text-[#FFF8EC]' : 'bg-white/90 border-[#E7D3B8] text-[#3D2E24] hover:border-[#76181C]/50'} has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#76181C]/30`}>
+                                <input type="checkbox" name="entry.1233983433" value={ceremony} checked={on} onChange={() => handleCheckboxChange(ceremony)} className="sr-only" />
+                                {on && <Check className="w-3.5 h-3.5" />}
+                                {ceremony}
+                              </label>
+                            );
+                          })}
                         </div>
                         {checkboxError && (
-                          <p className="flex items-center gap-1 text-red-700 text-xs mt-1 font-medium">
-                            <AlertCircle className="w-3.5 h-3.5" /> Please select at least one ceremony you will attend.
+                          <p className="flex items-center gap-1 text-[#B42318] text-sm mt-2">
+                            <AlertCircle className="w-4 h-4" /> Please choose at least one ceremony.
                           </p>
                         )}
-                      </div>
+                      </fieldset>
                     </motion.div>
                   )}
                 </AnimatePresence>
 
                 <div>
-                  <label className={`${marcellus.className} block text-[0.68rem] tracking-[0.1em] uppercase text-[#76181C] font-semibold mb-1`}>
-                    Blessings & Wishes for the Couple
-                  </label>
-                  <textarea 
-                    name="entry.1884014554"
-                    rows="2"
-                    placeholder="Leave a heartfelt note or message for the couple..." 
-                    className={`${cormorant.className} w-full p-2.5 bg-white rounded-lg border border-amber-300 text-sm focus:outline-none focus:ring-1 focus:ring-[#76181C] shadow-inner resize-none`}
-                  ></textarea>
+                  <label htmlFor="rsvp-wishes" className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Blessings for the couple <span className="normal-case tracking-normal text-[#5A4636]/60">(optional)</span></label>
+                  <textarea id="rsvp-wishes" name="entry.1884014554" rows="3" placeholder="Write a few words for Jhansi & Ramesh…" className={`${cormorant.className} w-full px-4 py-3 bg-white/90 rounded-xl border border-[#E7D3B8] text-base text-[#3D2E24] placeholder:text-[#3D2E24]/40 focus:outline-none focus:border-[#76181C]/60 focus:ring-2 focus:ring-[#76181C]/15 transition resize-none`}></textarea>
                 </div>
 
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   disabled={isSubmitting}
-                  className={`${marcellus.className} w-full py-3 bg-[#671418] hover:bg-[#76181C] text-amber-100 text-[0.75rem] tracking-[0.15em] uppercase font-semibold rounded-lg shadow-lg border border-amber-300/60 transition-transform hover:scale-[1.02] flex items-center justify-center gap-2 mt-2`}
+                  className={`${marcellus.className} w-full min-h-[52px] bg-[#76181C] hover:bg-[#5E1216] text-[#FFF8EC] text-[0.8rem] tracking-[0.16em] uppercase rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-70`}
                 >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-pulse" /> Submitting...
-                    </>
-                  ) : (
-                    "SEND YOUR BLESSINGS & RSVP"
-                  )}
+                  {isSubmitting ? (<><Loader2 className="w-4 h-4 animate-spin" /> Sending…</>) : 'Send RSVP'}
                 </button>
               </form>
             )}
+            </div>
           </div>
         </section>
 
