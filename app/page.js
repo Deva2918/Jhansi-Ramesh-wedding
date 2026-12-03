@@ -102,7 +102,7 @@ function PeacockWreathFrame({ src, alt }) {
       transition={{ duration: 0.9, ease: 'easeOut' }}
     >
       <div className="absolute inset-[18%] rounded-full overflow-hidden bg-white">
-        <img src={src} alt={alt} className="w-full h-full object-cover object-top" />
+        <img src={src} alt={alt} className="w-full h-full object-cover object-center" />
       </div>
       <img src="/assets/peacock-wreath.webp" alt="" aria-hidden="true" className="wreath-spin absolute inset-0 w-full h-full pointer-events-none" />
     </motion.div>
@@ -110,20 +110,20 @@ function PeacockWreathFrame({ src, alt }) {
 }
 
 // Footprints for the Wedding Journey: a winding walk from the top of the section to the last event.
-// Coordinates are in a 400 x 1400 box (the timeline's aspect ratio); waypoints pass beside each event picture.
-const JOURNEY_WAYPOINTS = [[200, 10], [200, 70], [120, 200], [200, 360], [290, 520], [200, 700], [110, 860], [200, 1030], [290, 1190], [250, 1290]];
+// Coordinates are in a 400 x 1400 box (the timeline's aspect ratio). The path swings in wide S-curves,
+// running straight down at each turn (beside an event picture) and crossing over between events.
+const JOURNEY_TURNS = [[200, 20], [112, 230], [288, 560], [112, 905], [288, 1180], [250, 1300]];
 const JOURNEY_STEPS = (() => {
-  // Catmull-Rom curve through the waypoints, sampled densely, then a footprint every STEP units of length
-  const P = JOURNEY_WAYPOINTS, pts = [];
-  for (let i = 0; i < P.length - 1; i++) {
-    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
-    for (let t = 0; t < 1; t += 0.01) {
-      const t2 = t * t, t3 = t2 * t;
-      const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
-      pts.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+  const pts = [];
+  for (let i = 0; i < JOURNEY_TURNS.length - 1; i++) {
+    const [x0, y0] = JOURNEY_TURNS[i], [x1, y1] = JOURNEY_TURNS[i + 1], ym = (y0 + y1) / 2;
+    // cubic with vertical tangents at both ends: P0, (x0, ym), (x1, ym), P1
+    for (let t = 0; t < 1; t += 0.005) {
+      const u = 1 - t, b0 = u * u * u, b1 = 3 * u * u * t, b2 = 3 * u * t * t, b3 = t * t * t;
+      pts.push([b0 * x0 + b1 * x0 + b2 * x1 + b3 * x1, b0 * y0 + b1 * ym + b2 * ym + b3 * y1]);
     }
   }
-  pts.push(P[P.length - 1]);
+  pts.push(JOURNEY_TURNS[JOURNEY_TURNS.length - 1]);
   // stride about one foot long, feet close to the line, like a real walk
   const STEP = 24, SIDE = 6, steps = [];
   // start standing: both feet side by side, pointing down the path
@@ -164,7 +164,8 @@ function JourneyFootprints({ progress }) {
       {JOURNEY_STEPS.map((s, i) => (
         <img
           key={i}
-          src={s.left ? '/assets/footprint-left.png' : '/assets/footprint-right.png'}
+          // drawn toes-down, so footprint-right.png is the walker's left foot (big toe on the inside)
+          src={s.left ? '/assets/footprint-right.png' : '/assets/footprint-left.png'}
           alt=""
           className="absolute w-[2.6%] h-auto transition-opacity duration-300 ease-out"
           style={{
@@ -753,7 +754,7 @@ export default function WeddingInvitation() {
             webkit-playsinline="true"
             x-webkit-airplay="allow"
             className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-            src="/assets/exit-card.mp4"
+            src="/assets/exit-scene.mp4"
           />
           <div className="w-full max-w-xs mx-auto space-y-3 relative z-10 pt-16">
             <div className="space-y-1">
