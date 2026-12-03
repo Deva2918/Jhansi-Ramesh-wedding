@@ -85,7 +85,7 @@ const CEREMONY_OPTIONS = [
   "Wedding Day"
 ];
 
-// Floral wreath photo frame: round photo inside watercolour flowers and gold rings (public/assets/rose-wreath.webp).
+// Floral wreath photo frame: round photo inside watercolour flowers and gold rings (public/assets/blossom-wreath.webp).
 function FloralWreathFrame({ src, alt }) {
   return (
     <motion.div
@@ -98,7 +98,7 @@ function FloralWreathFrame({ src, alt }) {
       <div className="absolute inset-[15%] rounded-full overflow-hidden bg-white">
         <img src={src} alt={alt} className="w-full h-full object-cover object-center" />
       </div>
-      <img src="/assets/rose-wreath.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />
+      <img src="/assets/blossom-wreath.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />
     </motion.div>
   );
 }
