@@ -36,7 +36,7 @@ const INVITATION_DATA = {
       venue: "Manyatha Arcade",
       mapUrl: "https://maps.app.goo.gl/5f8o9aWzrDU6vh8H9",
       align: "right",
-      topPct: "8%"
+      topPct: "6%"
     },
     {
       id: "haldi",
@@ -47,7 +47,7 @@ const INVITATION_DATA = {
       dressCode: "Yellow",
       mapUrl: "https://maps.app.goo.gl/5f8o9aWzrDU6vh8H9",
       align: "left",
-      topPct: "32%"
+      topPct: "31%"
     },
     {
       id: "mehandi-sangeeth",
@@ -57,7 +57,7 @@ const INVITATION_DATA = {
       venue: "Manyatha Arcade",
       mapUrl: "https://maps.app.goo.gl/5f8o9aWzrDU6vh8H9",
       align: "right",
-      topPct: "57%"
+      topPct: "56%"
     },
     {
       id: "wedding",
@@ -67,7 +67,7 @@ const INVITATION_DATA = {
       venue: "Padmavathi Parinaya Kalyana Vedika",
       mapUrl: "https://share.google/0ZVxJKoMQRk4mo8zT",
       align: "left",
-      topPct: "82%"
+      topPct: "81%"
     }
   ],
   galleryImages: [
@@ -106,7 +106,8 @@ function PeacockWreathFrame({ src, alt }) {
 // Footprints for the Wedding Journey: a winding walk from the top of the section to the last event.
 // Coordinates are in a 400 x 1400 box (the timeline's aspect ratio). The path swings in wide S-curves,
 // running straight down at each turn (beside an event picture) and crossing over between events.
-const JOURNEY_TURNS = [[200, 20], [112, 230], [288, 560], [112, 905], [288, 1180], [250, 1300]];
+// turns sit level with each event (events are evenly spaced 25% apart: 6%, 31%, 56%, 81% plus half their height)
+const JOURNEY_TURNS = [[200, 20], [112, 175], [288, 525], [112, 875], [288, 1225], [250, 1330]];
 const JOURNEY_STEPS = (() => {
   const pts = [];
   for (let i = 0; i < JOURNEY_TURNS.length - 1; i++) {
