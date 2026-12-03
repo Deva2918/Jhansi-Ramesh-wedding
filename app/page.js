@@ -107,7 +107,7 @@ function FloralWreathFrame({ src, alt }) {
 // Coordinates are in a 400 x 1400 box (the timeline's aspect ratio). The path swings in wide S-curves,
 // running straight down at each turn (beside an event picture) and crossing over between events.
 // turns sit level with each event (events are evenly spaced 25% apart: 6%, 31%, 56%, 81% plus half their height)
-const JOURNEY_TURNS = [[200, 20], [112, 175], [288, 525], [112, 875], [288, 1225], [250, 1330]];
+const JOURNEY_TURNS = [[200, 20], [112, 175], [288, 525], [112, 875], [288, 1225]]; // the walk ends at the Wedding Day picture
 const JOURNEY_STEPS = (() => {
   const pts = [];
   for (let i = 0; i < JOURNEY_TURNS.length - 1; i++) {
@@ -239,6 +239,7 @@ export default function WeddingInvitation() {
   const heroVideoRef = useRef(null);
   const templeVideoRef = useRef(null);
   const exitVideoRef = useRef(null);
+  const exitInViewRef = useRef(false);
   const formRef = useRef(null);
 
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -302,19 +303,39 @@ export default function WeddingInvitation() {
         ref.current.play().catch((err) => console.log("Video play error:", err));
       }
     });
+
+    // iPhone Safari only lets a page start a video that was first played during a tap.
+    // Unlock the closing scene now (play + immediate pause at 0) so it can start by itself later.
+    const exit = exitVideoRef.current;
+    if (exit) {
+      exit.muted = true;
+      exit.play().then(() => {
+        if (!exitInViewRef.current) { exit.pause(); exit.currentTime = 0; }
+      }).catch(() => {});
+    }
   };
 
   // Closing scene plays once, when it scrolls into view, and then rests on its last frame.
   useEffect(() => {
     const video = exitVideoRef.current;
     if (!video) return;
+    video.muted = true;
+    video.setAttribute('muted', '');
+    const tryPlay = () => {
+      if (exitInViewRef.current && video.paused && !video.ended) video.play().catch(() => {});
+    };
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && video.paused && !video.ended) {
-        video.play().catch(() => {});
-      }
-    }, { threshold: 0.4 });
+      exitInViewRef.current = entry.isIntersecting;
+      tryPlay();
+    }, { threshold: 0.25 });
     observer.observe(video);
-    return () => observer.disconnect();
+    // Fallback: if the browser still refused, start it on the guest's next touch or scroll.
+    const events = ['touchend', 'click', 'scroll'];
+    events.forEach((e) => window.addEventListener(e, tryPlay, { passive: true }));
+    return () => {
+      observer.disconnect();
+      events.forEach((e) => window.removeEventListener(e, tryPlay));
+    };
   }, []);
 
   const handleCheckboxChange = (ceremony) => {
