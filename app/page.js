@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { MapPin, CheckCircle, Volume2, VolumeX, Loader2, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Marcellus, Great_Vibes, Cormorant_Garamond } from 'next/font/google';
@@ -109,6 +109,69 @@ function PeacockWreathFrame({ src, alt }) {
   );
 }
 
+// Footprints for the Wedding Journey: a winding walk from the top of the section to the last event.
+// Coordinates are in a 400 x 1400 box (the timeline's aspect ratio); waypoints pass beside each event picture.
+const JOURNEY_WAYPOINTS = [[200, 10], [200, 70], [120, 200], [200, 360], [290, 520], [200, 700], [110, 860], [200, 1030], [290, 1190], [250, 1290]];
+const JOURNEY_STEPS = (() => {
+  // Catmull-Rom curve through the waypoints, sampled densely, then a footprint every STEP units of length
+  const P = JOURNEY_WAYPOINTS, pts = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    for (let t = 0; t < 1; t += 0.01) {
+      const t2 = t * t, t3 = t2 * t;
+      const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      pts.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  pts.push(P[P.length - 1]);
+  const STEP = 38, SIDE = 8, steps = [];
+  let acc = STEP, n = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    acc += Math.hypot(x1 - x0, y1 - y0);
+    if (acc >= STEP) {
+      acc = 0;
+      const ang = Math.atan2(y1 - y0, x1 - x0);
+      const side = n % 2 ? 1 : -1; // alternate right / left foot
+      steps.push({
+        // rounded so the server and browser render identical numbers
+        x: Math.round((x1 + Math.cos(ang + Math.PI / 2) * SIDE * side) * 10) / 10,
+        y: Math.round((y1 + Math.sin(ang + Math.PI / 2) * SIDE * side) * 10) / 10,
+        rot: Math.round((ang * 180) / Math.PI - 90), // the artwork's toes point down
+        left: side < 0,
+      });
+      n++;
+    }
+  }
+  return steps;
+})();
+
+function JourneyFootprints({ progress }) {
+  const [shown, setShown] = useState(0);
+  useMotionValueEvent(progress, 'change', (v) => {
+    const next = Math.round(Math.min(1, Math.max(0, v)) * JOURNEY_STEPS.length);
+    setShown((cur) => (cur === next ? cur : next));
+  });
+  return (
+    <div className="absolute inset-0 pointer-events-none z-10" aria-hidden="true">
+      {JOURNEY_STEPS.map((s, i) => (
+        <img
+          key={i}
+          src={s.left ? '/assets/footprint-left.png' : '/assets/footprint-right.png'}
+          alt=""
+          className="absolute w-[3.6%] h-auto transition-all duration-500 ease-out"
+          style={{
+            left: `${(s.x / 4).toFixed(2)}%`,
+            top: `${(s.y / 14).toFixed(2)}%`,
+            transform: `translate(-50%, -50%) rotate(${s.rot}deg) scale(${i < shown ? 1 : 0.6})`,
+            opacity: i < shown ? 0.9 : 0,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function TimelineEventItem({ evt, idx }) {
   const itemRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -187,7 +250,7 @@ export default function WeddingInvitation() {
     offset: ["start end", "end start"]
   });
 
-  const pathLength = useTransform(scrollYProgress, [0.1, 0.85], [0, 1]);
+  const walkProgress = useTransform(scrollYProgress, [0.12, 0.72], [0, 1]);
 
   useEffect(() => {
     const target = new Date(INVITATION_DATA.weddingDate).getTime();
@@ -511,26 +574,7 @@ export default function WeddingInvitation() {
           </div>
 
           <div className="relative w-full aspect-[400/1400] max-w-md mx-auto z-10">
-            <svg className="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 400 1400" fill="none">
-              <path
-                d="M 215 50 Q 80 130 90 265 Q 100 400 300 490 Q 420 540 210 680 Q -10 820 210 960 Q 430 1100 90 1240 Q -30 1350 280 1460 Q 310 1500 200 1540"
-                stroke="#76181C"
-                strokeWidth="3.5"
-                strokeDasharray="6 14"
-                strokeLinecap="round"
-                opacity="0.25"
-              />
-              <motion.path
-                d="M 215 50 Q 80 130 90 265 Q 100 400 300 490 Q 420 540 210 680 Q -10 820 210 960 Q 430 1100 90 1240 Q -30 1350 280 1460 Q 310 1500 200 1540"
-                stroke="#76181C"
-                strokeWidth="4"
-                strokeDasharray="6 14"
-                strokeLinecap="round"
-                style={{ pathLength }}
-                animate={{ strokeDashoffset: [40, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-              />
-            </svg>
+            <JourneyFootprints progress={walkProgress} />
 
             {INVITATION_DATA.events.map((evt, idx) => (
               <TimelineEventItem key={evt.id} evt={evt} idx={idx} />
