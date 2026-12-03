@@ -95,13 +95,13 @@ const CEREMONY_OPTIONS = [
 function PeacockWreathFrame({ src, alt }) {
   return (
     <motion.div
-      className="relative w-full max-w-[280px] aspect-square mx-auto"
+      className="relative w-full max-w-[310px] aspect-square mx-auto"
       initial={{ opacity: 0, scale: 0.9, rotate: -6 }}
       whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.9, ease: 'easeOut' }}
     >
-      <div className="absolute inset-[18%] rounded-full overflow-hidden bg-white">
+      <div className="absolute inset-[18.5%] rounded-full overflow-hidden bg-white">
         <img src={src} alt={alt} className="w-full h-full object-cover object-top" />
       </div>
       <img src="/assets/peacock-wreath.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />
