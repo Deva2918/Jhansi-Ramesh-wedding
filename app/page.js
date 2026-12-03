@@ -101,7 +101,7 @@ function PeacockWreathFrame({ src, alt }) {
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.9, ease: 'easeOut' }}
     >
-      <div className="absolute inset-[18.5%] rounded-full overflow-hidden bg-white">
+      <div className="absolute inset-[18%] rounded-full overflow-hidden bg-white">
         <img src={src} alt={alt} className="w-full h-full object-cover object-top" />
       </div>
       <img src="/assets/peacock-wreath.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />
