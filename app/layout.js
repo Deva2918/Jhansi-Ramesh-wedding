@@ -12,6 +12,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  // Absolute base so link previews (WhatsApp, Facebook) get a reachable image URL, not localhost
+  metadataBase: new URL('https://jhansi-ramesh-wedding.vercel.app'),
   title: "Jhansi & Ramesh's Wedding Journey",
   description: "Join us to celebrate the wedding ceremonies and celebrations of Jhansi & Ramesh from December 16 to 18, 2026.",
   openGraph: {
@@ -21,10 +23,10 @@ export const metadata = {
     siteName: 'Jhansi & Ramesh Wedding',
     images: [
       {
-        url: '/wedding-preview.png',
+        url: '/wedding-preview.jpg',
         width: 1200,
         height: 630,
-        alt: 'Wedding Journey Event Preview',
+        alt: 'Jhansi & Ramesh, 18 December 2026, Padmavathi Parinaya Kalyana Vedika',
       },
     ],
     locale: 'en_US',
@@ -34,7 +36,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: "Jhansi & Ramesh's Wedding Journey",
     description: "Join us to celebrate the wedding ceremonies and celebrations of Jhansi & Ramesh.",
-    images: ['/wedding-preview.png'],
+    images: ['/wedding-preview.jpg'],
   },
 };
 
