@@ -85,7 +85,7 @@ const CEREMONY_OPTIONS = [
   "Wedding Day"
 ];
 
-// Floral wreath photo frame: round photo inside watercolour flowers and gold rings (public/assets/butterfly-wreath.webp).
+// Floral wreath photo frame: round photo inside watercolour flowers and gold rings (public/assets/rose-wreath.webp).
 function FloralWreathFrame({ src, alt }) {
   return (
     <motion.div
@@ -98,7 +98,7 @@ function FloralWreathFrame({ src, alt }) {
       <div className="absolute inset-[15%] rounded-full overflow-hidden bg-white">
         <img src={src} alt={alt} className="w-full h-full object-cover object-center" />
       </div>
-      <img src="/assets/butterfly-wreath.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />
+      <img src="/assets/rose-wreath.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />
     </motion.div>
   );
 }
@@ -297,12 +297,25 @@ export default function WeddingInvitation() {
       }).catch((err) => console.log("Audio play error:", err));
     }
 
-    [heroVideoRef, templeVideoRef, exitVideoRef].forEach((ref) => {
+    [heroVideoRef, templeVideoRef].forEach((ref) => {
       if (ref.current) {
         ref.current.play().catch((err) => console.log("Video play error:", err));
       }
     });
   };
+
+  // Closing scene plays once, when it scrolls into view, and then rests on its last frame.
+  useEffect(() => {
+    const video = exitVideoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && video.paused && !video.ended) {
+        video.play().catch(() => {});
+      }
+    }, { threshold: 0.4 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   const handleCheckboxChange = (ceremony) => {
     setSelectedCeremonies(prev => {
@@ -705,9 +718,8 @@ export default function WeddingInvitation() {
         >
           <video
             ref={exitVideoRef}
-            autoPlay
-            loop
             muted
+            poster="/assets/exit-scene-poster.jpg"
             playsInline
             preload="auto"
             webkit-playsinline="true"
