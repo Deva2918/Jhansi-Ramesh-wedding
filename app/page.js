@@ -315,6 +315,25 @@ export default function WeddingInvitation() {
     }
   };
 
+  // Until "Open Invitation" is tapped the page underneath must not scroll (iPhone ignores overflow alone, so also block touch moves).
+  useEffect(() => {
+    if (isOpen) return;
+    const html = document.documentElement, body = document.body;
+    const prev = [html.style.overflow, body.style.overflow, html.style.overscrollBehavior];
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    html.style.overscrollBehavior = 'none';
+    window.scrollTo(0, 0);
+    const block = (e) => e.preventDefault();
+    window.addEventListener('touchmove', block, { passive: false });
+    window.addEventListener('wheel', block, { passive: false });
+    return () => {
+      [html.style.overflow, body.style.overflow, html.style.overscrollBehavior] = prev;
+      window.removeEventListener('touchmove', block);
+      window.removeEventListener('wheel', block);
+    };
+  }, [isOpen]);
+
   // Closing scene plays once, when it scrolls into view, and then rests on its last frame.
   useEffect(() => {
     const video = exitVideoRef.current;
@@ -327,7 +346,7 @@ export default function WeddingInvitation() {
     const observer = new IntersectionObserver(([entry]) => {
       exitInViewRef.current = entry.isIntersecting;
       tryPlay();
-    }, { threshold: 0.25 });
+    }, { threshold: 0.6 }); // start only once the closing section is mostly on screen
     observer.observe(video);
     // Fallback: if the browser still refused, start it on the guest's next touch or scroll.
     const events = ['touchend', 'click', 'scroll'];
