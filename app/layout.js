@@ -17,7 +17,7 @@ export const metadata = {
   openGraph: {
     title: "Jhansi & Ramesh's Wedding Journey",
     description: "Join us to celebrate the wedding ceremonies and celebrations of Jhansi & Ramesh from December 16 to 18, 2026.",
-    url: '/events',
+    url: '/',
     siteName: 'Jhansi & Ramesh Wedding',
     images: [
       {
