@@ -152,14 +152,6 @@ export default function WeddingInvitation() {
   const audioRef = useRef(null);
 
   const heroVideoRef = useRef(null);
-  // Transparent WebM for browsers that support VP9 alpha; Safari/iOS can't, so they get an HEVC-with-alpha .mov instead.
-  const [heroVideoSrc, setHeroVideoSrc] = useState(null);
-  useEffect(() => {
-    const ua = navigator.userAgent;
-    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const isSafari = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua);
-    setHeroVideoSrc(isIOS || isSafari ? '/assets/hero-temple-bg.mov' : '/assets/hero-temple-bg.webm');
-  }, []);
   const templeVideoRef = useRef(null);
   const exitVideoRef = useRef(null);
   const formRef = useRef(null);
@@ -303,10 +295,10 @@ export default function WeddingInvitation() {
           >
             <div
               aria-hidden="true"
-              className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[50dvh] bg-cover bg-bottom bg-no-repeat pointer-events-none"
+              className="absolute top-0 left-1/2 -translate-x-1/2 h-[100svh] w-full max-w-[min(448px,50svh)] bg-cover bg-bottom bg-no-repeat pointer-events-none"
               style={{ backgroundImage: "url('/assets/entry-scene.webp')" }}
             />
-            <div className="relative z-10 w-full max-w-sm flex flex-col items-center justify-center space-y-1.5 pt-[13dvh] [text-shadow:0_0_6px_#F0E4E4,0_0_14px_#F0E4E4]">
+            <div className="relative z-10 w-full max-w-sm flex flex-col items-center justify-center space-y-1.5 pt-[13svh] [text-shadow:0_0_6px_#F0E4E4,0_0_14px_#F0E4E4]">
               <p className={`${marcellus.className} tracking-[0.14em] uppercase text-[0.72rem] text-[#76181C] font-medium`}>
                 THE WEDDING OF
               </p>
@@ -344,9 +336,9 @@ export default function WeddingInvitation() {
 
       <main className="max-w-md mx-auto min-h-screen bg-[#FDFBF2] shadow-2xl border-x border-amber-200/50">
 
-        <section className="relative h-screen min-h-[680px] max-h-[850px] flex flex-col items-center justify-start p-6 text-center overflow-hidden bg-[linear-gradient(to_bottom,#F2F2F1_0%,#EFE6E6_22%,#EEDFE0_45%,#EFE5E5_70%,#F3EFEE_100%)]">
-          {heroVideoSrc && <video
-            key={heroVideoSrc}
+        <section className="relative h-[100svh] flex flex-col items-center justify-start p-6 text-center overflow-hidden bg-[linear-gradient(to_bottom,#F2F2F1_0%,#EFE6E6_22%,#EEDFE0_45%,#EFE5E5_70%,#F3EFEE_100%)]">
+          {/* Same frame as the entry screen: full-height column, at most 50% of the screen height wide. Opaque MP4 with the page gradient baked in (no transparent video: it flickers/flashes on phones). */}
+          <video
             ref={heroVideoRef}
             autoPlay
             loop
@@ -355,11 +347,12 @@ export default function WeddingInvitation() {
             preload="auto"
             webkit-playsinline="true"
             x-webkit-airplay="allow"
-            className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-            src={heroVideoSrc}
-          />}
+            poster="/assets/hero-temple-poster.jpg"
+            className="absolute top-0 left-1/2 -translate-x-1/2 h-[100svh] w-full max-w-[min(448px,50svh)] object-cover object-bottom z-0 pointer-events-none"
+            src="/assets/hero-temple-bg.mp4"
+          />
 
-          <div className="relative z-10 w-full flex flex-col items-center justify-center space-y-2.5 pt-36">
+          <div className="relative z-10 w-full flex flex-col items-center justify-center space-y-2.5 pt-[21svh]">
             <p className={`${marcellus.className} tracking-[0.14em] text-[0.72rem] uppercase text-[#76181C] font-medium`}>
               || Shree Ganeshay Namah ||
             </p>
