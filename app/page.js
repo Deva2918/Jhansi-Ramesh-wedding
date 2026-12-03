@@ -14,15 +14,15 @@ const cormorant = Cormorant_Garamond({ weight: ['400', '500', '600', '700'], sub
 const INVITATION_DATA = {
   couple: {
     groom: {
-      name: "Ramesh",
+      name: "Ramesh Babu Palnati",
       shortName: "Ramesh",
-      parents: "",
+      parents: "Mr. Naga Venkata Surya Vara Prasad Rao Palnati (late) & Mrs. Padma Palnati",
       image: "/assets/groom.jpg"
     },
     bride: {
-      name: "Jhansi",
+      name: "Jhansi Devi Mallisetty",
       shortName: "Jhansi",
-      parents: "",
+      parents: "Mr. Satyanarayana Mallisetty (late) & Mrs. Samrajyam Mallisetty",
       image: "/assets/bride.jpg"
     }
   },
@@ -104,7 +104,7 @@ function PeacockWreathFrame({ src, alt }) {
       <div className="absolute inset-[18%] rounded-full overflow-hidden bg-white">
         <img src={src} alt={alt} className="w-full h-full object-cover object-top" />
       </div>
-      <img src="/assets/peacock-wreath.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" />
+      <img src="/assets/peacock-wreath.webp" alt="" aria-hidden="true" className="wreath-spin absolute inset-0 w-full h-full pointer-events-none" />
     </motion.div>
   );
 }
