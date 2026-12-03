@@ -71,8 +71,8 @@ const INVITATION_DATA = {
     }
   ],
   galleryImages: [
-    "photo-1.jpg",
-    "photo-2.jpg",
+    "photo-1.png",
+    "photo-2.png",
     "photo-3.jpg",
     "photo-4.jpg"
   ]
@@ -377,11 +377,11 @@ export default function WeddingInvitation() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-start p-6 text-center overflow-hidden bg-[linear-gradient(to_bottom,#F2F2F1_0%,#EFE6E6_22%,#EEDFE0_45%,#EFE5E5_70%,#F3EFEE_100%)]"
+            className="fixed top-0 inset-x-0 h-[100lvh] z-50 flex flex-col items-center justify-start p-6 text-center overflow-hidden bg-[linear-gradient(to_bottom,#F2F2F1_0%,#EFE6E6_22%,#EEDFE0_45%,#EFE5E5_70%,#F3EFEE_100%)]"
           >
             <div
               aria-hidden="true"
-              className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[52dvh] bg-cover bg-[position:center_25%] bg-no-repeat pointer-events-none"
+              className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[52lvh] bg-cover bg-[position:center_25%] bg-no-repeat pointer-events-none"
               style={{ backgroundImage: "url('/assets/entry-scene.webp')" }}
             />
             <div className="relative z-10 w-full max-w-sm flex flex-col items-center justify-center space-y-1.5 pt-[13svh] [text-shadow:0_0_6px_#F0E4E4,0_0_14px_#F0E4E4]">
