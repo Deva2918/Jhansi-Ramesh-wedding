@@ -295,7 +295,7 @@ export default function WeddingInvitation() {
           >
             <div
               aria-hidden="true"
-              className="absolute top-0 left-1/2 -translate-x-1/2 h-[100svh] w-full max-w-[min(448px,50svh)] bg-cover bg-bottom bg-no-repeat pointer-events-none"
+              className="absolute inset-0 w-full h-full bg-cover bg-[position:center_25%] bg-no-repeat pointer-events-none"
               style={{ backgroundImage: "url('/assets/entry-scene.webp')" }}
             />
             <div className="relative z-10 w-full max-w-sm flex flex-col items-center justify-center space-y-1.5 pt-[13svh] [text-shadow:0_0_6px_#F0E4E4,0_0_14px_#F0E4E4]">
@@ -336,8 +336,8 @@ export default function WeddingInvitation() {
 
       <main className="max-w-md mx-auto min-h-screen bg-[#FDFBF2] shadow-2xl border-x border-amber-200/50">
 
-        <section className="relative h-[100svh] flex flex-col items-center justify-start p-6 text-center overflow-hidden bg-[linear-gradient(to_bottom,#F2F2F1_0%,#EFE6E6_22%,#EEDFE0_45%,#EFE5E5_70%,#F3EFEE_100%)]">
-          {/* Same frame as the entry screen: full-height column, at most 50% of the screen height wide. Opaque MP4 with the page gradient baked in (no transparent video: it flickers/flashes on phones). */}
+        <section className="relative h-[100lvh] flex flex-col items-center justify-start p-6 text-center overflow-hidden bg-[linear-gradient(to_bottom,#F2F2F1_0%,#EFE6E6_22%,#EEDFE0_45%,#EFE5E5_70%,#F3EFEE_100%)]">
+          {/* Full-bleed like the entry screen; 100lvh so it also fills behind Safari's floating toolbar. Opaque MP4 with the page gradient baked in (no transparent video: it flickers/flashes on phones). */}
           <video
             ref={heroVideoRef}
             autoPlay
@@ -348,7 +348,7 @@ export default function WeddingInvitation() {
             webkit-playsinline="true"
             x-webkit-airplay="allow"
             poster="/assets/hero-temple-poster.jpg"
-            className="absolute top-0 left-1/2 -translate-x-1/2 h-[100svh] w-full max-w-[min(448px,50svh)] object-cover object-bottom z-0 pointer-events-none"
+            className="absolute inset-0 w-full h-full object-cover object-bottom z-0 pointer-events-none"
             src="/assets/hero-temple-bg.mp4"
           />
 
