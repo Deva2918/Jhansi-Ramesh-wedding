@@ -244,7 +244,7 @@ export default function WeddingInvitation() {
 
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [guestSide, setGuestSide] = useState('');
-  const [sideError, setSideError] = useState(false);
+  const [errors, setErrors] = useState({});
   const [blessing, setBlessing] = useState('');
   const [senderName, setSenderName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -340,8 +340,16 @@ export default function WeddingInvitation() {
 
   const handleBlessingSubmit = async (e) => {
     e.preventDefault();
-    if (!guestSide) {
-      setSideError(true);
+    // every field is mandatory (spaces alone don't count)
+    const missing = {
+      message: !blessing.trim(),
+      name: !senderName.trim(),
+      side: !guestSide,
+    };
+    setErrors(missing);
+    if (missing.message || missing.name || missing.side) {
+      const first = missing.message ? 'blessing-message' : missing.name ? 'blessing-name' : 'blessing-side';
+      document.getElementById(first)?.focus();
       return;
     }
 
@@ -623,7 +631,7 @@ export default function WeddingInvitation() {
                   <p className="text-lg text-[#5A4636] leading-snug">Your blessings are on their way to Jhansi &amp; Ramesh.</p>
                 </div>
               ) : (
-                <form onSubmit={handleBlessingSubmit} className="text-left">
+                <form onSubmit={handleBlessingSubmit} noValidate className="text-left">
                   <img src="/assets/gold-divider.png" alt="" aria-hidden="true" className="w-40 mx-auto mb-3 opacity-90" />
                   <p className={`${greatVibes.className} text-[1.9rem] leading-none text-[#76181C] mb-2`}>Dear Jhansi &amp; Ramesh,</p>
 
@@ -634,10 +642,14 @@ export default function WeddingInvitation() {
                     rows="5"
                     maxLength={600}
                     value={blessing}
-                    onChange={(e) => setBlessing(e.target.value)}
+                    onChange={(e) => { setBlessing(e.target.value); if (errors.message) setErrors((x) => ({ ...x, message: false })); }}
+                    aria-invalid={!!errors.message}
                     placeholder="Write your wishes here…"
                     className={`${cormorant.className} block w-full px-1 bg-transparent text-[1.15rem] leading-[2rem] text-[#3D2E24] placeholder:text-[#3D2E24]/40 placeholder:italic focus:outline-none resize-none bg-[length:100%_2rem] bg-[linear-gradient(to_bottom,transparent_calc(2rem-1px),rgba(212,166,74,0.45)_calc(2rem-1px))]`}
                   />
+                  {errors.message && (
+                    <p className={`${cormorant.className} text-[#B42318] text-base mt-1`}>Please write a few words for the couple.</p>
+                  )}
 
                   <div className="mt-5 flex items-baseline gap-2">
                     <span className={`${greatVibes.className} text-2xl text-[#76181C] shrink-0`}>With love,</span>
@@ -648,15 +660,19 @@ export default function WeddingInvitation() {
                       required
                       autoComplete="name"
                       value={senderName}
-                      onChange={(e) => setSenderName(e.target.value)}
+                      onChange={(e) => { setSenderName(e.target.value); if (errors.name) setErrors((x) => ({ ...x, name: false })); }}
+                      aria-invalid={!!errors.name}
                       placeholder="your name"
                       className={`${cormorant.className} min-w-0 flex-1 px-1 py-1 bg-transparent border-b border-[#D4A64A]/70 text-[1.15rem] text-[#3D2E24] placeholder:text-[#3D2E24]/40 placeholder:italic focus:outline-none focus:border-[#76181C]`}
                     />
                   </div>
+                  {errors.name && (
+                    <p className={`${cormorant.className} text-[#B42318] text-base mt-1`}>Please add your name.</p>
+                  )}
 
                   <fieldset className="mt-6">
                     <legend className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>I am from</legend>
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div id="blessing-side" tabIndex={-1} className="grid grid-cols-2 gap-2.5 focus:outline-none">
                       {[
                         { key: "Bride's side", who: 'Jhansi' },
                         { key: "Groom's side", who: 'Ramesh' },
@@ -664,14 +680,14 @@ export default function WeddingInvitation() {
                         const on = guestSide === opt.key;
                         return (
                           <label key={opt.key} className={`relative flex flex-col items-center justify-center text-center min-h-[60px] px-2 rounded-xl border cursor-pointer transition ${on ? 'bg-[#76181C] border-[#76181C] text-[#FFF8EC] shadow-md' : 'bg-white/90 border-[#E7D3B8] text-[#3D2E24] hover:border-[#76181C]/50'} has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#76181C]/30`}>
-                            <input type="radio" name="guest-side" value={opt.key} checked={on} onChange={() => { setGuestSide(opt.key); setSideError(false); }} className="sr-only" />
+                            <input type="radio" name="guest-side" value={opt.key} checked={on} onChange={() => { setGuestSide(opt.key); setErrors((x) => ({ ...x, side: false })); }} className="sr-only" />
                             <span className={`${cormorant.className} text-[1.05rem] font-semibold leading-tight`}>{opt.key}</span>
                             <span className={`${greatVibes.className} text-xl leading-tight ${on ? 'text-[#F3C6CF]' : 'text-[#76181C]'}`}>{opt.who}</span>
                           </label>
                         );
                       })}
                     </div>
-                    {sideError && (
+                    {errors.side && (
                       <p className={`${cormorant.className} text-[#B42318] text-base mt-2`}>Please choose Bride’s side or Groom’s side.</p>
                     )}
                   </fieldset>
