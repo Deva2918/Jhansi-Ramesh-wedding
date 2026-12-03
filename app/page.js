@@ -423,7 +423,7 @@ export default function WeddingInvitation() {
               <h3 className={`${greatVibes.className} text-3xl text-[#76181C]`}>{INVITATION_DATA.couple.bride.name}</h3>
               {INVITATION_DATA.couple.bride.parents && (<>
                 <p className={`${marcellus.className} tracking-[0.14em] text-[0.72rem] uppercase text-[#76181C] font-medium pt-1`}>DAUGHTER OF</p>
-                <p className={`${cormorant.className} text-sm text-gray-800 font-medium`}>{INVITATION_DATA.couple.bride.parents}</p>
+                <p className={`${cormorant.className} text-sm text-gray-800 font-medium leading-snug`}>{INVITATION_DATA.couple.bride.parents.split(" & ").map((line, i) => (<React.Fragment key={i}>{i > 0 && <span className="block">&amp;</span>}<span className="block">{line}</span></React.Fragment>))}</p>
               </>)}
             </div>
           </div>
@@ -439,7 +439,7 @@ export default function WeddingInvitation() {
               <h3 className={`${greatVibes.className} text-3xl text-[#76181C]`}>{INVITATION_DATA.couple.groom.name}</h3>
               {INVITATION_DATA.couple.groom.parents && (<>
                 <p className={`${marcellus.className} tracking-[0.14em] text-[0.72rem] uppercase text-[#76181C] font-medium pt-1`}>SON OF</p>
-                <p className={`${cormorant.className} text-sm text-gray-800 font-medium`}>{INVITATION_DATA.couple.groom.parents}</p>
+                <p className={`${cormorant.className} text-sm text-gray-800 font-medium leading-snug`}>{INVITATION_DATA.couple.groom.parents.split(" & ").map((line, i) => (<React.Fragment key={i}>{i > 0 && <span className="block">&amp;</span>}<span className="block">{line}</span></React.Fragment>))}</p>
               </>)}
             </div>
           </div>
