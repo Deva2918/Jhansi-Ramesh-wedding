@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
-import { MapPin, CheckCircle, Volume2, VolumeX, Loader2, AlertCircle, Minus, Plus, Check } from 'lucide-react';
+import { MapPin, Volume2, VolumeX, Loader2, Heart } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Marcellus, Great_Vibes, Cormorant_Garamond } from 'next/font/google';
 
@@ -78,11 +78,17 @@ const INVITATION_DATA = {
   ]
 };
 
-const CEREMONY_OPTIONS = [
-  "Pelli Kuthuru",
-  "Haldi",
-  "Mehandi & Sangeeth",
-  "Wedding Day"
+// Where guests' blessings are saved: a Google Form with three short-answer questions (name, side, message).
+// Leave `action` empty until the couple's own form is set up; the card then shows but nothing is sent anywhere.
+const GREETINGS_FORM = {
+  action: "",
+  fields: { name: "", side: "", message: "" },
+};
+
+const BLESSING_STARTERS = [
+  "Wishing you a lifetime of love and laughter.",
+  "May your home always be full of happiness.",
+  "Congratulations! So happy for you both.",
 ];
 
 // Floral wreath photo frame: round photo inside watercolour flowers and gold rings (public/assets/blossom-wreath.webp).
@@ -240,13 +246,12 @@ export default function WeddingInvitation() {
   const templeVideoRef = useRef(null);
   const exitVideoRef = useRef(null);
   const exitInViewRef = useRef(false);
-  const formRef = useRef(null);
 
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-  const [attendingStatus, setAttendingStatus] = useState('');
-  const [selectedCeremonies, setSelectedCeremonies] = useState({});
-  const [checkboxError, setCheckboxError] = useState(false);
-  const [guestCount, setGuestCount] = useState(1);
+  const [guestSide, setGuestSide] = useState('');
+  const [sideError, setSideError] = useState(false);
+  const [blessing, setBlessing] = useState('');
+  const [senderName, setSenderName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -338,56 +343,35 @@ export default function WeddingInvitation() {
     };
   }, []);
 
-  const handleCheckboxChange = (ceremony) => {
-    setSelectedCeremonies(prev => {
-      const updated = { ...prev, [ceremony]: !prev[ceremony] };
-      if (Object.values(updated).some(val => val)) {
-        setCheckboxError(false);
-      }
-      return updated;
-    });
-  };
-
-  const handleRsvpSubmit = async (e) => {
+  const handleBlessingSubmit = async (e) => {
     e.preventDefault();
-
-    if (attendingStatus === 'yes') {
-      const hasSelectedOne = Object.values(selectedCeremonies).some(val => val);
-      if (!hasSelectedOne) {
-        setCheckboxError(true);
-        return;
-      }
+    if (!guestSide) {
+      setSideError(true);
+      return;
     }
 
     setIsSubmitting(true);
-
-    try {
-      const formElement = formRef.current;
-      const formData = new FormData(formElement);
-      
-      const urlEncodedData = new URLSearchParams();
-      for (const [key, value] of formData.entries()) {
-        urlEncodedData.append(key, value);
+    const { action, fields } = GREETINGS_FORM;
+    if (action) {
+      try {
+        const body = new URLSearchParams({
+          [fields.name]: senderName.trim(),
+          [fields.side]: guestSide,
+          [fields.message]: blessing.trim(),
+        });
+        await fetch(action, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+      } catch (error) {
+        console.error("Blessing submission error:", error);
       }
-
-      await fetch(formElement.action, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: urlEncodedData.toString(),
-      });
-
-      setIsSubmitting(false);
-      setSubmitted(true);
-      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-    } catch (error) {
-      console.error("RSVP submission error:", error);
-      setIsSubmitting(false);
-      setSubmitted(true);
-      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
     }
+    setIsSubmitting(false);
+    setSubmitted(true);
+    confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 }, colors: ['#76181C', '#D4A64A', '#F3C6CF', '#FFF8EC'] });
   };
 
   return (
@@ -492,7 +476,7 @@ export default function WeddingInvitation() {
             </p>
 
             <p className={`${cormorant.className} text-xs tracking-[0.08em] uppercase text-[#76181C]/90 font-medium max-w-[260px] leading-relaxed`}>
-               Padmavathi Parinaya Kalyana Vedika
+               Padmavathi Parinaya Kalyana Vedika, Poranki
             </p>
           </div>
         </section>
@@ -630,106 +614,94 @@ export default function WeddingInvitation() {
         >
           <div className="relative z-10 mx-auto w-full max-w-sm px-5">
             <div className="text-center space-y-2 mb-6">
-              <h2 className={`${greatVibes.className} text-[2.6rem] leading-tight text-[#76181C]`}>Bless Us With Your Presence</h2>
-              <p className={`${cormorant.className} text-base text-[#5A4636] italic leading-snug`}>Please let us know if you can join us, so we can reserve your place.</p>
+              <h2 className={`${greatVibes.className} text-[2.6rem] leading-tight text-[#76181C]`}>Send Your Blessings</h2>
+              <p className={`${cormorant.className} text-base text-[#5A4636] italic leading-snug`}>Write a little note for Jhansi &amp; Ramesh. They will treasure every word.</p>
             </div>
 
-            <div className="rounded-2xl bg-[#FFFCF7]/85 backdrop-blur-sm border border-[#E7D3B8] shadow-[0_10px_30px_rgba(118,24,28,0.10)] p-5">
-            {submitted ? (
-              <div className={`${cormorant.className} text-center py-6 space-y-2`}>
-                <CheckCircle className="w-10 h-10 mx-auto text-[#76181C]" />
-                <p className={`${greatVibes.className} text-3xl text-[#76181C]`}>Thank you!</p>
-                <p className="text-base text-[#5A4636]">Your response has been received. We look forward to celebrating with you.</p>
-              </div>
-            ) : (
-              <form
-                ref={formRef}
-                action="https://docs.google.com/forms/d/e/1FAIpQLSeSVtc6uAxQaw2MOVCeOrZlA-IxqZWl-5dffp17LSw_AIs1YA/formResponse"
-                onSubmit={handleRsvpSubmit}
-                className="space-y-5 text-left"
-              >
-                <div>
-                  <label htmlFor="rsvp-name" className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Your name</label>
-                  <input id="rsvp-name" type="text" name="entry.1405437147" required autoComplete="name" placeholder="Full name" className={`${cormorant.className} w-full px-4 py-3 bg-white/90 rounded-xl border border-[#E7D3B8] text-base text-[#3D2E24] placeholder:text-[#3D2E24]/40 focus:outline-none focus:border-[#76181C]/60 focus:ring-2 focus:ring-[#76181C]/15 transition`} />
+            {/* A greeting card: cream paper, double gold border, a letter to the couple */}
+            <div className="relative rounded-2xl bg-[#FFFCF7]/90 backdrop-blur-sm shadow-[0_10px_30px_rgba(118,24,28,0.12)] p-1.5 border border-[#D4A64A]/60">
+              <div className="rounded-xl border border-[#D4A64A]/45 px-5 pt-5 pb-6">
+              {submitted ? (
+                <div className={`${cormorant.className} text-center py-8 space-y-3`}>
+                  <Heart className="w-10 h-10 mx-auto text-[#76181C] fill-[#F3C6CF]" />
+                  <p className={`${greatVibes.className} text-4xl text-[#76181C]`}>Thank you{senderName.trim() ? `, ${senderName.trim().split(' ')[0]}` : ''}!</p>
+                  <p className="text-lg text-[#5A4636] leading-snug">Your blessings are on their way to Jhansi &amp; Ramesh.</p>
                 </div>
+              ) : (
+                <form onSubmit={handleBlessingSubmit} className="text-left">
+                  <img src="/assets/gold-divider.png" alt="" aria-hidden="true" className="w-40 mx-auto mb-3 opacity-90" />
+                  <p className={`${greatVibes.className} text-[1.9rem] leading-none text-[#76181C] mb-2`}>Dear Jhansi &amp; Ramesh,</p>
 
-                <fieldset>
-                  <legend className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Will you attend?</legend>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {[
-                      { key: 'yes', value: 'With joy, I/We will be there', title: 'Joyfully accept' },
-                      { key: 'no', value: 'With regret, I/We cannot', title: 'Regretfully decline' },
-                    ].map((opt) => {
-                      const on = attendingStatus === opt.key;
-                      return (
-                        <label key={opt.key} className={`${cormorant.className} relative flex items-center justify-center text-center min-h-[52px] px-3 rounded-xl border text-base cursor-pointer transition ${on ? 'bg-[#76181C] border-[#76181C] text-[#FFF8EC] shadow-md' : 'bg-white/90 border-[#E7D3B8] text-[#3D2E24] hover:border-[#76181C]/50'} has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#76181C]/30`}>
-                          <input type="radio" name="entry.837843677" value={opt.value} checked={on} onChange={() => setAttendingStatus(opt.key)} required className="sr-only" />
-                          {opt.title}
-                        </label>
-                      );
-                    })}
-                  </div>
-                </fieldset>
+                  <label htmlFor="blessing-message" className="sr-only">Your message</label>
+                  <textarea
+                    id="blessing-message"
+                    required
+                    rows="5"
+                    maxLength={600}
+                    value={blessing}
+                    onChange={(e) => setBlessing(e.target.value)}
+                    placeholder="Write your wishes here…"
+                    className={`${cormorant.className} block w-full px-1 bg-transparent text-[1.15rem] leading-[2rem] text-[#3D2E24] placeholder:text-[#3D2E24]/40 placeholder:italic focus:outline-none resize-none bg-[length:100%_2rem] bg-[linear-gradient(to_bottom,transparent_calc(2rem-1px),rgba(212,166,74,0.45)_calc(2rem-1px))]`}
+                  />
 
-                <AnimatePresence initial={false}>
-                  {attendingStatus === 'yes' && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="space-y-5 overflow-hidden"
-                    >
-                      <div>
-                        <label htmlFor="rsvp-guests" className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Number of guests (including you)</label>
-                        <div className="flex items-center gap-3">
-                          <button type="button" aria-label="Fewer guests" onClick={() => setGuestCount((n) => Math.max(1, n - 1))} className="w-11 h-11 rounded-full border border-[#E7D3B8] bg-white/90 text-[#76181C] flex items-center justify-center hover:border-[#76181C]/50 transition disabled:opacity-40" disabled={guestCount <= 1}>
-                            <Minus className="w-4 h-4" />
-                          </button>
-                          <input id="rsvp-guests" type="number" inputMode="numeric" min="1" max="20" name="entry.1282873364" value={guestCount} onChange={(e) => setGuestCount(Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 1)))} className={`${marcellus.className} w-16 h-11 text-center text-lg text-[#76181C] bg-white/90 rounded-xl border border-[#E7D3B8] focus:outline-none focus:ring-2 focus:ring-[#76181C]/15 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none`} />
-                          <button type="button" aria-label="More guests" onClick={() => setGuestCount((n) => Math.min(20, n + 1))} className="w-11 h-11 rounded-full border border-[#E7D3B8] bg-white/90 text-[#76181C] flex items-center justify-center hover:border-[#76181C]/50 transition">
-                            <Plus className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </div>
-
-                      <fieldset>
-                        <legend className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Which ceremonies will you attend?</legend>
-                        <div className="flex flex-wrap gap-2">
-                          {CEREMONY_OPTIONS.map((ceremony) => {
-                            const on = !!selectedCeremonies[ceremony];
-                            return (
-                              <label key={ceremony} className={`${cormorant.className} inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-base cursor-pointer transition ${on ? 'bg-[#76181C] border-[#76181C] text-[#FFF8EC]' : 'bg-white/90 border-[#E7D3B8] text-[#3D2E24] hover:border-[#76181C]/50'} has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#76181C]/30`}>
-                                <input type="checkbox" name="entry.1233983433" value={ceremony} checked={on} onChange={() => handleCheckboxChange(ceremony)} className="sr-only" />
-                                {on && <Check className="w-3.5 h-3.5" />}
-                                {ceremony}
-                              </label>
-                            );
-                          })}
-                        </div>
-                        {checkboxError && (
-                          <p className="flex items-center gap-1 text-[#B42318] text-sm mt-2">
-                            <AlertCircle className="w-4 h-4" /> Please choose at least one ceremony.
-                          </p>
-                        )}
-                      </fieldset>
-                    </motion.div>
+                  {!blessing && (
+                    <div className="mt-3 flex flex-col gap-1.5">
+                      <p className={`${marcellus.className} text-[0.6rem] tracking-[0.16em] uppercase text-[#76181C]/60`}>Need a start? Tap one</p>
+                      {BLESSING_STARTERS.map((line) => (
+                        <button key={line} type="button" onClick={() => setBlessing(line + ' ')} className={`${cormorant.className} text-left text-[0.98rem] italic text-[#5A4636] px-3 py-1.5 rounded-lg bg-[#F8EDE6] hover:bg-[#F3E1D6] border border-[#EAD7C6] transition`}>
+                          “{line}”
+                        </button>
+                      ))}
+                    </div>
                   )}
-                </AnimatePresence>
 
-                <div>
-                  <label htmlFor="rsvp-wishes" className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>Blessings for the couple <span className="normal-case tracking-normal text-[#5A4636]/60">(optional)</span></label>
-                  <textarea id="rsvp-wishes" name="entry.1884014554" rows="3" placeholder="Write a few words for Jhansi & Ramesh…" className={`${cormorant.className} w-full px-4 py-3 bg-white/90 rounded-xl border border-[#E7D3B8] text-base text-[#3D2E24] placeholder:text-[#3D2E24]/40 focus:outline-none focus:border-[#76181C]/60 focus:ring-2 focus:ring-[#76181C]/15 transition resize-none`}></textarea>
-                </div>
+                  <div className="mt-5 flex items-baseline gap-2">
+                    <span className={`${greatVibes.className} text-2xl text-[#76181C] shrink-0`}>With love,</span>
+                    <label htmlFor="blessing-name" className="sr-only">Your name</label>
+                    <input
+                      id="blessing-name"
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
+                      placeholder="your name"
+                      className={`${cormorant.className} min-w-0 flex-1 px-1 py-1 bg-transparent border-b border-[#D4A64A]/70 text-[1.15rem] text-[#3D2E24] placeholder:text-[#3D2E24]/40 placeholder:italic focus:outline-none focus:border-[#76181C]`}
+                    />
+                  </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`${marcellus.className} w-full min-h-[52px] bg-[#76181C] hover:bg-[#5E1216] text-[#FFF8EC] text-[0.8rem] tracking-[0.16em] uppercase rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-70`}
-                >
-                  {isSubmitting ? (<><Loader2 className="w-4 h-4 animate-spin" /> Sending…</>) : 'Send RSVP'}
-                </button>
-              </form>
-            )}
+                  <fieldset className="mt-6">
+                    <legend className={`${marcellus.className} block text-[0.66rem] tracking-[0.16em] uppercase text-[#76181C]/80 mb-2`}>I am from</legend>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {[
+                        { key: "Bride's side", who: 'Jhansi' },
+                        { key: "Groom's side", who: 'Ramesh' },
+                      ].map((opt) => {
+                        const on = guestSide === opt.key;
+                        return (
+                          <label key={opt.key} className={`relative flex flex-col items-center justify-center text-center min-h-[60px] px-2 rounded-xl border cursor-pointer transition ${on ? 'bg-[#76181C] border-[#76181C] text-[#FFF8EC] shadow-md' : 'bg-white/90 border-[#E7D3B8] text-[#3D2E24] hover:border-[#76181C]/50'} has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#76181C]/30`}>
+                            <input type="radio" name="guest-side" value={opt.key} checked={on} onChange={() => { setGuestSide(opt.key); setSideError(false); }} className="sr-only" />
+                            <span className={`${cormorant.className} text-[1.05rem] font-semibold leading-tight`}>{opt.key}</span>
+                            <span className={`${greatVibes.className} text-xl leading-tight ${on ? 'text-[#F3C6CF]' : 'text-[#76181C]'}`}>{opt.who}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                    {sideError && (
+                      <p className={`${cormorant.className} text-[#B42318] text-base mt-2`}>Please choose Bride’s side or Groom’s side.</p>
+                    )}
+                  </fieldset>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`${marcellus.className} mt-6 w-full min-h-[52px] bg-[#76181C] hover:bg-[#5E1216] text-[#FFF8EC] text-[0.8rem] tracking-[0.16em] uppercase rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-70`}
+                  >
+                    {isSubmitting ? (<><Loader2 className="w-4 h-4 animate-spin" /> Sending…</>) : (<><Heart className="w-4 h-4" /> Send blessings</>)}
+                  </button>
+                </form>
+              )}
+              </div>
             </div>
           </div>
         </section>
