@@ -124,8 +124,15 @@ const JOURNEY_STEPS = (() => {
     }
   }
   pts.push(P[P.length - 1]);
-  const STEP = 38, SIDE = 8, steps = [];
-  let acc = STEP, n = 0;
+  // stride about one foot long, feet close to the line, like a real walk
+  const STEP = 24, SIDE = 6, steps = [];
+  // start standing: both feet side by side, pointing down the path
+  {
+    const [x0, y0] = pts[0], [x1, y1] = pts[3];
+    const ang = Math.atan2(y1 - y0, x1 - x0), rot = Math.round((ang * 180) / Math.PI - 90);
+    for (const side of [-1, 1]) steps.push({ x: Math.round((x0 + Math.cos(ang + Math.PI / 2) * SIDE * side) * 10) / 10, y: Math.round((y0 + Math.sin(ang + Math.PI / 2) * SIDE * side) * 10) / 10, rot, left: side < 0 });
+  }
+  let acc = 0, n = 0;
   for (let i = 1; i < pts.length; i++) {
     const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
     acc += Math.hypot(x1 - x0, y1 - y0);
@@ -159,12 +166,13 @@ function JourneyFootprints({ progress }) {
           key={i}
           src={s.left ? '/assets/footprint-left.png' : '/assets/footprint-right.png'}
           alt=""
-          className="absolute w-[3.6%] h-auto transition-all duration-500 ease-out"
+          className="absolute w-[2.6%] h-auto transition-opacity duration-300 ease-out"
           style={{
             left: `${(s.x / 4).toFixed(2)}%`,
             top: `${(s.y / 14).toFixed(2)}%`,
-            transform: `translate(-50%, -50%) rotate(${s.rot}deg) scale(${i < shown ? 1 : 0.6})`,
-            opacity: i < shown ? 0.9 : 0,
+            transform: `translate(-50%, -50%) rotate(${s.rot}deg)`,
+            opacity: i < shown ? 0.85 : 0,
+            transitionDelay: s.left ? '0ms' : '40ms',
           }}
         />
       ))}
