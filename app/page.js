@@ -85,11 +85,6 @@ const GREETINGS_FORM = {
   fields: { name: "", side: "", message: "" },
 };
 
-const BLESSING_STARTERS = [
-  "Wishing you a lifetime of love and laughter.",
-  "May your home always be full of happiness.",
-  "Congratulations! So happy for you both.",
-];
 
 // Floral wreath photo frame: round photo inside watercolour flowers and gold rings (public/assets/blossom-wreath.webp).
 function FloralWreathFrame({ src, alt }) {
@@ -643,17 +638,6 @@ export default function WeddingInvitation() {
                     placeholder="Write your wishes here…"
                     className={`${cormorant.className} block w-full px-1 bg-transparent text-[1.15rem] leading-[2rem] text-[#3D2E24] placeholder:text-[#3D2E24]/40 placeholder:italic focus:outline-none resize-none bg-[length:100%_2rem] bg-[linear-gradient(to_bottom,transparent_calc(2rem-1px),rgba(212,166,74,0.45)_calc(2rem-1px))]`}
                   />
-
-                  {!blessing && (
-                    <div className="mt-3 flex flex-col gap-1.5">
-                      <p className={`${marcellus.className} text-[0.6rem] tracking-[0.16em] uppercase text-[#76181C]/60`}>Need a start? Tap one</p>
-                      {BLESSING_STARTERS.map((line) => (
-                        <button key={line} type="button" onClick={() => setBlessing(line + ' ')} className={`${cormorant.className} text-left text-[0.98rem] italic text-[#5A4636] px-3 py-1.5 rounded-lg bg-[#F8EDE6] hover:bg-[#F3E1D6] border border-[#EAD7C6] transition`}>
-                          “{line}”
-                        </button>
-                      ))}
-                    </div>
-                  )}
 
                   <div className="mt-5 flex items-baseline gap-2">
                     <span className={`${greatVibes.className} text-2xl text-[#76181C] shrink-0`}>With love,</span>
