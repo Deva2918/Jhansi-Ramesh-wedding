@@ -17,13 +17,13 @@ const INVITATION_DATA = {
       name: "Ramesh Babu Palnati",
       shortName: "Ramesh",
       parents: "Mr. Naga Venkata Surya Vara Prasad Rao Palnati (late) & Mrs. Padma Palnati",
-      image: "/assets/groom-ramesh-2.jpg"
+      image: "/assets/groom-ramesh-3.jpg"
     },
     bride: {
       name: "Jhansi Devi Mallisetty",
       shortName: "Jhansi",
       parents: "Mr. Satyanarayana Mallisetty (late) & Mrs. Samrajyam Mallisetty",
-      image: "/assets/bride-jhansi.jpg"
+      image: "/assets/bride-jhansi-2.jpg"
     }
   },
   weddingDate: "2026-12-18T20:04:00",
