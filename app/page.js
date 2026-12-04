@@ -17,7 +17,7 @@ const INVITATION_DATA = {
       name: "Ramesh Babu Palnati",
       shortName: "Ramesh",
       parents: "Mr. Naga Venkata Surya Vara Prasad Rao Palnati (late) & Mrs. Padma Palnati",
-      image: "/assets/groom-ramesh-4.jpg"
+      image: "/assets/groom-ramesh-5.jpg"
     },
     bride: {
       name: "Jhansi Devi Mallisetty",
