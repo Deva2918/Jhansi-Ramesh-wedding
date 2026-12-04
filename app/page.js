@@ -475,7 +475,7 @@ export default function WeddingInvitation() {
             x-webkit-airplay="allow"
             poster="/assets/hero-temple-poster.jpg"
             className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 h-full w-full max-w-[56.25lvh] object-cover object-bottom z-0 pointer-events-none"
-            src="/assets/hero-temple-bg.mp4"
+            src="/assets/hero-temple-bg-v2.mp4"
           />
 
           <div className="relative z-10 w-full flex flex-col items-center justify-center space-y-2.5 pt-[21svh]">
