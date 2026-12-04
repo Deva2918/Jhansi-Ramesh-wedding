@@ -494,7 +494,7 @@ export default function WeddingInvitation() {
             </div>
 
             <p className={`${marcellus.className} tracking-[0.14em] text-[0.72rem] uppercase text-[#76181C] font-medium pt-1`}>
-              Friday, December 18, 2026
+              Friday, December 18, 2026 · 8:04 PM
             </p>
 
             <p className={`${cormorant.className} text-xs tracking-[0.08em] uppercase text-[#76181C]/90 font-medium max-w-[260px] leading-relaxed`}>
