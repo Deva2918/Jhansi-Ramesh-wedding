@@ -71,7 +71,7 @@ const INVITATION_DATA = {
     }
   ],
   galleryImages: [
-    "photo-1.png",
+    "bride.png",
     "photo-2.png",
     "photo-3.jpg",
     "photo-4.jpg"
