@@ -23,7 +23,7 @@ const INVITATION_DATA = {
       name: "Jhansi Devi Mallisetty",
       shortName: "Jhansi",
       parents: "Mr. Satyanarayana Mallisetty (late) & Mrs. Samrajyam Mallisetty",
-      image: "/assets/bride.jpg"
+      image: "/assets/bride-jhansi.jpg"
     }
   },
   weddingDate: "2026-12-18T20:04:00",
@@ -71,7 +71,7 @@ const INVITATION_DATA = {
     }
   ],
   galleryImages: [
-    "bride.png",
+    "photo-1.png",
     "photo-2.png",
     "photo-3.jpg",
     "photo-4.jpg"
