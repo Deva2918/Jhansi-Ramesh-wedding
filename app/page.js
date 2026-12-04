@@ -79,10 +79,12 @@ const INVITATION_DATA = {
 };
 
 // Where guests' blessings are saved: a Google Form with three short-answer questions (name, side, message).
-// Leave `action` empty until the couple's own form is set up; the card then shows but nothing is sent anywhere.
+// Blessings go to the couple's Google Form (responses can be linked to a Google Sheet from the form's Responses tab).
 const GREETINGS_FORM = {
-  action: "",
-  fields: { name: "", side: "", message: "" },
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSd4n8kBoHhBGH9eBatiEg3GJJx2Rm3e7LOP0iRg9FxED8DTUA/formResponse",
+  fields: { name: "entry.1924952825", side: "entry.1571975411", message: "entry.491152793" },
+  // the Google Form's multiple-choice options must be sent exactly as written there
+  sideOptions: { "Bride's side": "Bride's side", "Groom's side": "Groom's Side" },
 };
 
 
@@ -373,12 +375,12 @@ export default function WeddingInvitation() {
     }
 
     setIsSubmitting(true);
-    const { action, fields } = GREETINGS_FORM;
+    const { action, fields, sideOptions } = GREETINGS_FORM;
     if (action) {
       try {
         const body = new URLSearchParams({
           [fields.name]: senderName.trim(),
-          [fields.side]: guestSide,
+          [fields.side]: sideOptions[guestSide] || guestSide,
           [fields.message]: blessing.trim(),
         });
         await fetch(action, {
