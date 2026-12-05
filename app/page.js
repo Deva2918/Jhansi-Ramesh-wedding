@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { MapPin, Volume2, VolumeX, Loader2, Heart } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import PatrikaSection from './PatrikaSection';
 import { Marcellus, Great_Vibes, Cormorant_Garamond } from 'next/font/google';
 
 // Font definitions
@@ -628,6 +629,8 @@ export default function WeddingInvitation() {
             ))}
           </div>
         </section>
+
+        <PatrikaSection />
 
         <section 
           className="relative py-14 shadow-inner overflow-hidden"
