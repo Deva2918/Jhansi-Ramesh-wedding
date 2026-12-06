@@ -561,14 +561,14 @@ export default function WeddingInvitation() {
           style={{ backgroundImage: "url('/assets/muhurtham-panel.jpg')" }}
         >
           <div className="absolute inset-x-[14%] top-[5.5%] h-[17.5%] flex flex-col items-center justify-center">
-            <h2 className={`${marcellus.className} uppercase tracking-[0.1em] text-[0.95rem] sm:text-[1.6rem] leading-none whitespace-nowrap text-center text-[#6D3412] drop-shadow-[0_1px_0_rgba(255,220,170,0.6)]`}>
-              Until the sacred moment
+            <h2 className={`${marcellus.className} uppercase tracking-[0.08em] text-[clamp(0.9rem,4.6vw,1.9rem)] leading-none whitespace-nowrap text-center text-[#4A1E08] [text-shadow:0_1px_0_rgba(255,226,180,0.75)]`}>
+              Until Our Muhurtham
             </h2>
           </div>
           {[22.5, 41.75, 61, 80.1].map((left, i) => (
             <span
               key={i}
-              className={`${marcellus.className} absolute top-[61%] -translate-x-1/2 -translate-y-1/2 text-[1.7rem] sm:text-4xl text-[#6D3412] drop-shadow-[0_1px_0_rgba(255,220,170,0.6)]`}
+              className={`${marcellus.className} absolute top-[61%] -translate-x-1/2 -translate-y-1/2 text-[clamp(1.5rem,7.5vw,2.6rem)] text-[#4A1E08] [text-shadow:0_1px_0_rgba(255,226,180,0.75)]`}
               style={{ left: `${left}%` }}
             >
               {String([timeLeft.days, timeLeft.hours, timeLeft.minutes, timeLeft.seconds][i]).padStart(2, '0')}
