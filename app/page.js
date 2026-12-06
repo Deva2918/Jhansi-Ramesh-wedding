@@ -556,29 +556,24 @@ export default function WeddingInvitation() {
           </div>
         </section>
 
-        <section className="relative w-full overflow-hidden bg-[#6B1A1E] text-center px-4 pt-7 pb-8 shadow-md">
-          {/* Original countdown panel: maroon band, gold borders, four temple-arch niches (no image). */}
-          <svg aria-hidden="true" className="absolute top-0 inset-x-0 w-full h-3" preserveAspectRatio="none" viewBox="0 0 100 6"><rect width="100" height="2" fill="#C9973A" /><path d="M0,2 L2,6 L4,2 L6,6 L8,2 L10,6 L12,2 L14,6 L16,2 L18,6 L20,2 L22,6 L24,2 L26,6 L28,2 L30,6 L32,2 L34,6 L36,2 L38,6 L40,2 L42,6 L44,2 L46,6 L48,2 L50,6 L52,2 L54,6 L56,2 L58,6 L60,2 L62,6 L64,2 L66,6 L68,2 L70,6 L72,2 L74,6 L76,2 L78,6 L80,2 L82,6 L84,2 L86,6 L88,2 L90,6 L92,2 L94,6 L96,2 L98,6 L100,2Z" fill="#C9973A" opacity="0.85" /></svg>
-          <svg aria-hidden="true" className="absolute bottom-0 inset-x-0 w-full h-3 rotate-180" preserveAspectRatio="none" viewBox="0 0 100 6"><rect width="100" height="2" fill="#C9973A" /><path d="M0,2 L2,6 L4,2 L6,6 L8,2 L10,6 L12,2 L14,6 L16,2 L18,6 L20,2 L22,6 L24,2 L26,6 L28,2 L30,6 L32,2 L34,6 L36,2 L38,6 L40,2 L42,6 L44,2 L46,6 L48,2 L50,6 L52,2 L54,6 L56,2 L58,6 L60,2 L62,6 L64,2 L66,6 L68,2 L70,6 L72,2 L74,6 L76,2 L78,6 L80,2 L82,6 L84,2 L86,6 L88,2 L90,6 L92,2 L94,6 L96,2 L98,6 L100,2Z" fill="#C9973A" opacity="0.85" /></svg>
-
-          <p className={`${marcellus.className} tracking-[0.22em] uppercase text-[0.68rem] text-[#E9C77B]`}>Friday · 18 December 2026 · 8:04 PM</p>
-          <h2 className={`${greatVibes.className} text-4xl text-[#F6E3B4] mt-1`}>Until the sacred moment</h2>
-
-          <div className="mt-5 grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
-            {[['Days', timeLeft.days], ['Hours', timeLeft.hours], ['Minutes', timeLeft.minutes], ['Seconds', timeLeft.seconds]].map(([label, value]) => (
-              <div key={label} className="relative aspect-[4/5.4]">
-                <svg aria-hidden="true" viewBox="0 0 80 108" className="absolute inset-0 w-full h-full">
-                  <path d="M4,106 V48 Q4,32 18,26 Q32,19 40,4 Q48,19 62,26 Q76,32 76,48 V106 Z" fill="#FBF1DC" stroke="#C9973A" strokeWidth="2.5" />
-                  <path d="M10,100 V50 Q10,37 22,31 Q34,25 40,13 Q46,25 58,31 Q70,37 70,50 V100 Z" fill="none" stroke="#C9973A" strokeWidth="0.9" opacity="0.7" />
-                  <circle cx="40" cy="4" r="2.6" fill="#C9973A" />
-                </svg>
-                <div className="absolute inset-x-0 top-[38%] flex flex-col items-center">
-                  <span className={`${marcellus.className} text-[1.7rem] leading-none text-[#6B1A1E]`}>{String(value).padStart(2, '0')}</span>
-                  <span className={`${marcellus.className} mt-1.5 tracking-[0.14em] uppercase text-[0.55rem] text-[#8A5A1E]`}>{label}</span>
-                </div>
-              </div>
-            ))}
+        <section
+          className="relative w-full aspect-[3176/1312] bg-cover bg-center bg-no-repeat overflow-hidden shadow-md"
+          style={{ backgroundImage: "url('/assets/muhurtham-panel.jpg')" }}
+        >
+          <div className="absolute inset-x-[14%] top-[5.5%] h-[17.5%] flex flex-col items-center justify-center">
+            <h2 className={`${marcellus.className} uppercase tracking-[0.1em] text-[0.95rem] sm:text-[1.6rem] leading-none whitespace-nowrap text-center text-[#6D3412] drop-shadow-[0_1px_0_rgba(255,220,170,0.6)]`}>
+              Until the sacred moment
+            </h2>
           </div>
+          {[22.5, 41.75, 61, 80.1].map((left, i) => (
+            <span
+              key={i}
+              className={`${marcellus.className} absolute top-[61%] -translate-x-1/2 -translate-y-1/2 text-[1.7rem] sm:text-4xl text-[#6D3412] drop-shadow-[0_1px_0_rgba(255,220,170,0.6)]`}
+              style={{ left: `${left}%` }}
+            >
+              {String([timeLeft.days, timeLeft.hours, timeLeft.minutes, timeLeft.seconds][i]).padStart(2, '0')}
+            </span>
+          ))}
         </section>
 
         <section 
