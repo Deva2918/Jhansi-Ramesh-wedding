@@ -523,7 +523,7 @@ export default function WeddingInvitation() {
           <div className="relative z-10 space-y-1 pt-2">
             <h2 className={`${marcellus.className} text-3xl text-[#76181C] tracking-[0.01em]`}>The Couple</h2>
             <p className={`${cormorant.className} text-sm text-[#76181C]/80 italic`}>
-              Two families, many blessings, one timeless celebration.
+              Two hearts, one promise, and both our families beside us.
             </p>
           </div>
 
@@ -615,9 +615,9 @@ export default function WeddingInvitation() {
             className="absolute -left-6 top-10 w-28 sm:w-36 h-auto pointer-events-none z-20 opacity-85 rotate-70 drop-shadow-md"
           />
           <div className="text-center space-y-1 relative z-20 pt-32 mb-4">
-            <h2 className={`${greatVibes.className} text-5xl text-[#76181C]`}>The Wedding Journey</h2>
+            <h2 className={`${greatVibes.className} text-5xl text-[#76181C]`}>Our Celebrations</h2>
             <p className={`${cormorant.className} text-sm text-[#76181C]/80 italic`}>
-              Walk with us, function to function, to the sacred hour.
+              From turmeric to the sacred knot, join us at every step.
             </p>
           </div>
 
@@ -642,7 +642,7 @@ export default function WeddingInvitation() {
           <div className="relative z-10 mx-auto w-full max-w-sm px-5">
             <div className="text-center space-y-2 mb-6">
               <h2 className={`${greatVibes.className} text-[2.6rem] leading-tight text-[#76181C]`}>Send Your Blessings</h2>
-              <p className={`${cormorant.className} text-base text-[#5A4636] italic leading-snug`}>Write a little note for Jhansi &amp; Ramesh. They will treasure every word.</p>
+              <p className={`${cormorant.className} text-base text-[#5A4636] italic leading-snug`}>Leave a few words for Jhansi &amp; Ramesh to keep and read again.</p>
             </div>
 
             {/* A greeting card: cream paper, double gold border, a letter to the couple */}
@@ -746,8 +746,8 @@ export default function WeddingInvitation() {
           />
           <div className="w-full max-w-xs mx-auto space-y-3 relative z-10 pt-16">
             <div className="space-y-1">
-              <p className={`${cormorant.className} text-base text-[#76181C] italic font-semibold`}>We await your gracious presence</p>
-              <p className={`${greatVibes.className} text-4xl text-[#76181C]`}>and your blessings</p>
+              <p className={`${cormorant.className} text-base text-[#76181C] italic font-semibold`}>Come, celebrate with us</p>
+              <p className={`${greatVibes.className} text-4xl text-[#76181C]`}>and bless the couple</p>
               <p className={`${cormorant.className} text-2xl text-[#76181C] font-bold pt-1`}>శుభమస్తు</p>
             </div>
           </div>
