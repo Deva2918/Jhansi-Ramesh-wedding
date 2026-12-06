@@ -568,7 +568,7 @@ export default function WeddingInvitation() {
           {[22.5, 41.75, 61, 80.1].map((left, i) => (
             <span
               key={i}
-              className={`${marcellus.className} absolute top-[61%] -translate-x-1/2 -translate-y-1/2 text-[clamp(1.5rem,7.5vw,2.6rem)] text-[#4A1E08] [text-shadow:0_1px_0_rgba(255,226,180,0.75)]`}
+              className={`${marcellus.className} absolute top-[61%] -translate-x-1/2 -translate-y-1/2 text-[clamp(1.3rem,6.3vw,2.2rem)] text-[#7A4119] [text-shadow:0_1px_0_rgba(255,226,180,0.5)]`}
               style={{ left: `${left}%` }}
             >
               {String([timeLeft.days, timeLeft.hours, timeLeft.minutes, timeLeft.seconds][i]).padStart(2, '0')}
