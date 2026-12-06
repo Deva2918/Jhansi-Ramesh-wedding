@@ -21,7 +21,7 @@ const name = { fontSize: '2em', fontFamily: RB, fontWeight: 400, color: '#1a5c2a
 
 const MOTIFS = [
   [355, 150, 210], [40, 430, 190], [670, 470, 190], [300, 720, 180],
-  [610, 880, 180], [30, 1010, 180], [690, 1060, 180], [360, 1180, 170],
+  [30, 1010, 180], [690, 1060, 180], [360, 1180, 170],
 ];
 
 // One printed line of the card: kept on a single line like the card, shrunk only if it doesn't fit.
