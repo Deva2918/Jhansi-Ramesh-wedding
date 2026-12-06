@@ -481,26 +481,26 @@ export default function WeddingInvitation() {
             src="/assets/hero-temple-bg-v2.mp4"
           />
 
-          <div className="relative z-10 w-full flex flex-col items-center justify-center space-y-2.5 pt-[21svh]">
-            <p className={`${marcellus.className} tracking-[0.14em] text-[0.72rem] uppercase text-[#76181C] font-medium`}>
+          <div className="relative z-10 w-full flex flex-col items-center justify-center space-y-3 pt-[25svh]">
+            <p className={`${marcellus.className} tracking-[0.14em] text-[0.82rem] uppercase text-[#76181C] font-medium`}>
               || Shree Ganeshay Namah ||
             </p>
 
             <div className="space-y-0 text-[#76181C] py-1">
-              <h1 className={`${greatVibes.className} text-6xl text-[#76181C]`}>
+              <h1 className={`${greatVibes.className} text-[4.4rem] leading-[1.05] text-[#76181C]`}>
                 {INVITATION_DATA.couple.bride.shortName}
               </h1>
-              <p className={`${greatVibes.className} text-3xl text-[#76181C] my-0`}>&</p>
-              <h1 className={`${greatVibes.className} text-6xl text-[#76181C]`}>
+              <p className={`${greatVibes.className} text-4xl text-[#76181C] my-0`}>&</p>
+              <h1 className={`${greatVibes.className} text-[4.4rem] leading-[1.05] text-[#76181C]`}>
                 {INVITATION_DATA.couple.groom.shortName}
               </h1>
             </div>
 
-            <p className={`${marcellus.className} tracking-[0.14em] text-[0.72rem] uppercase text-[#76181C] font-medium pt-1`}>
+            <p className={`${marcellus.className} tracking-[0.14em] text-[0.82rem] uppercase text-[#76181C] font-medium pt-2`}>
               Friday, December 18, 2026 · 8:04 PM
             </p>
 
-            <p className={`${cormorant.className} text-xs tracking-[0.08em] uppercase text-[#76181C]/90 font-medium max-w-[260px] leading-relaxed`}>
+            <p className={`${cormorant.className} text-sm tracking-[0.08em] uppercase text-[#76181C]/90 font-medium max-w-[290px] leading-relaxed`}>
                Padmavathi Parinaya Kalyana Vedika, Poranki
             </p>
           </div>
