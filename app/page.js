@@ -66,7 +66,7 @@ const INVITATION_DATA = {
       date: "Friday, 18th December 2026",
       time: "08:04 PM",
       venue: "Padmavathi Parinaya Kalyana Vedika",
-      mapUrl: "https://share.google/0ZVxJKoMQRk4mo8zT",
+      mapUrl: "https://www.google.com/maps/dir/?api=1&destination=Padmavathi+Parinaya+Kalyana+Vedika,+Poranki,+Andhra+Pradesh",
       align: "left",
       topPct: "81%"
     }
